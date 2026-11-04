@@ -1,26 +1,17 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	res := 0
 	machines := make(map[string][]string)
-	file, err := os.Open("input.txt")
-	if err != nil {
-		panic(err)
-	}
-	scanner := bufio.NewScanner(file)
 
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 
 		parts := strings.Split(s, ": ")
 		destinations := strings.Split(parts[1], " ")

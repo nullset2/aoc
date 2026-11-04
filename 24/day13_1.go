@@ -1,11 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 
+	"github.com/nullset2/aoc/aoc"
 	"gonum.org/v1/gonum/mat"
 )
 
@@ -15,19 +14,14 @@ func isInteger(f float64) bool {
 }
 
 func main() {
-	file, _ := os.Open("input13.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
+	blocks := aoc.MustReadBlocks("input13.txt")
 	tokens := 0
 
-	for scanner.Scan() {
+	for _, block := range blocks {
 		var a, b, c, d, e, f float64
-		fmt.Sscanf(scanner.Text(), "Button A: X+%v, Y+%v", &a, &c)
-		scanner.Scan()
-		fmt.Sscanf(scanner.Text(), "Button B: X+%v, Y+%v", &b, &d)
-		scanner.Scan()
-		fmt.Sscanf(scanner.Text(), "Prize: X=%v, Y=%v", &e, &f)
-		scanner.Scan()
+		fmt.Sscanf(block[0], "Button A: X+%v, Y+%v", &a, &c)
+		fmt.Sscanf(block[1], "Button B: X+%v, Y+%v", &b, &d)
+		fmt.Sscanf(block[2], "Prize: X=%v, Y=%v", &e, &f)
 
 		coef := mat.NewDense(2, 2, []float64{a, b, c, d})
 		res := mat.NewVecDense(2, []float64{e, f})

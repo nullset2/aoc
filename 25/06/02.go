@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func Reverse(s string) string {
@@ -38,14 +38,7 @@ func main() {
 	res := int64(0)
 	operands := make([][]string, 0)
 	operations := make([]string, 0)
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 		if s[0] == '*' {
 			operations = regexp.MustCompile("[\\s]+").Split(Reverse(strings.TrimSpace(s)), -1)
 			break

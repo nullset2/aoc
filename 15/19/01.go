@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"maps"
-	"os"
 	"slices"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func StaggeredReplace(input, from, to string) []string {
@@ -33,25 +33,15 @@ func StaggeredReplace(input, from, to string) []string {
 }
 
 func main() {
-	input, _ := os.Open("input.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
-
+	blocks := aoc.MustReadBlocks("input.txt")
 	transformations := make([][]string, 0)
 
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
-
+	for _, s := range blocks[0] {
 		parts := strings.Split(s, " => ")
 		transformations = append(transformations, parts)
 	}
 
-	line, _, _ := reader.ReadLine()
-	molecule := string(line)
+	molecule := blocks[1][0]
 	m := make(map[string]int, 0)
 
 	for _, t := range transformations {

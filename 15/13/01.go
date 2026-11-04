@@ -1,13 +1,13 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"maps"
 	"math"
-	"os"
 	"slices"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 
 	"gonum.org/v1/gonum/stat/combin"
 )
@@ -15,17 +15,7 @@ import (
 func main() {
 	max := math.MinInt
 	rules := make(map[string]map[string]int, 0)
-	file, err := os.Open("mod_input.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("mod_input.txt") {
 		var orig, targ string
 		var score int
 		s = strings.TrimSuffix(s, ".")

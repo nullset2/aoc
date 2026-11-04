@@ -1,28 +1,19 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	var left, right []int
 
-	input, _ := os.Open("input1.txt")
-	defer input.Close()
-
-	reader := bufio.NewReader(input)
-	for {
-		line, _, _ := reader.ReadLine()
-		s := string(line)
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input1.txt") {
 
 		parts := strings.Split(s, "   ")
 		leftval, _ := strconv.Atoi(parts[0])

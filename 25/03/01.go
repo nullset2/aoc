@@ -1,23 +1,16 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	res := 0
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 	banks := make([][]int, 0)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 		bank := make([]int, 0)
 		for _, c := range s {
 			bank = append(bank, int(c-'0'))

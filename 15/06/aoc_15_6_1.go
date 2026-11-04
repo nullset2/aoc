@@ -1,28 +1,19 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strings"
-)
 
+	"github.com/nullset2/aoc/aoc"
+)
 
 func main() {
 	grid := make([][]bool, 1000)
 	for i := range grid {
 		grid[i] = make([]bool, 1000)
 	}
-	input, _ := os.Open("aoc_15_6.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("aoc_15_6.txt") {
 		x1 := 0
 		x2 := 0
 		y1 := 0
@@ -33,17 +24,17 @@ func main() {
 		toggle := strings.Contains(s, "toggle")
 
 		if on {
-			x, _:= fmt.Sscanf(s, "turn on %d,%d through %d,%d", &x1, &y1, &x2, &y2)
+			x, _ := fmt.Sscanf(s, "turn on %d,%d through %d,%d", &x1, &y1, &x2, &y2)
 			fmt.Println(x)
 		}
 
 		if off {
-			x, _:= fmt.Sscanf(s, "turn off %d,%d through %d,%d", &x1, &y1, &x2, &y2)
+			x, _ := fmt.Sscanf(s, "turn off %d,%d through %d,%d", &x1, &y1, &x2, &y2)
 			fmt.Println(x)
 		}
 
 		if toggle {
-			x, _:= fmt.Sscanf(s, "toggle %d,%d through %d,%d", &x1, &y1, &x2, &y2)
+			x, _ := fmt.Sscanf(s, "toggle %d,%d through %d,%d", &x1, &y1, &x2, &y2)
 			fmt.Println(x)
 		}
 		fmt.Println(x1, x2, y1, y2)

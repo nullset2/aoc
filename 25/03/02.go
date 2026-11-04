@@ -1,27 +1,20 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 
 	"gonum.org/v1/gonum/stat/combin"
 )
 
 func main() {
 	res := int64(0)
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 	banks := make([]string, 0)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 		banks = append(banks, s)
 	}
 

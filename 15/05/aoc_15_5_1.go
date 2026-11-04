@@ -1,10 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"regexp"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func ContainsRepeatedChar(s string) bool {
@@ -17,9 +17,6 @@ func ContainsRepeatedChar(s string) bool {
 }
 
 func main() {
-	input, _ := os.Open("aoc_15_5.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 	res := 0
 	r1, err := regexp.Compile("(.*[aeiou].*){3,}")
 	if err != nil {
@@ -32,13 +29,7 @@ func main() {
 		return
 	}
 
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
-
+	for _, s := range aoc.MustReadLines("aoc_15_5.txt") {
 		if r1.MatchString(s) && ContainsRepeatedChar(s) && !r3.MatchString(s) {
 			res++
 		}

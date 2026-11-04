@@ -1,10 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
@@ -12,16 +12,8 @@ func main() {
 	for i := range grid {
 		grid[i] = make([]int, 1000)
 	}
-	input, _ := os.Open("aoc_15_6.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("aoc_15_6.txt") {
 		x1 := 0
 		x2 := 0
 		y1 := 0

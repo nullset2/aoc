@@ -1,35 +1,17 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"sort"
-	"strconv"
-	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	res := int64(0)
 	ranges := make([][]int, 0)
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
-		parts := strings.Split(s, "-")
-		start, err := strconv.Atoi(parts[0])
-		if err != nil {
-			panic(err)
-		}
-		end, err := strconv.Atoi(parts[1])
-		if err != nil {
-			panic(err)
-		}
-		ranges = append(ranges, []int{start, end})
+	for _, s := range aoc.MustReadBlocks("input.txt")[0] {
+		ranges = append(ranges, aoc.MustSplitInts(s, "-"))
 	}
 
 	sort.Slice(ranges, func(i, j int) bool {

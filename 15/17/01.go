@@ -2,9 +2,8 @@ package main
 
 import (
 	"fmt"
-	"strconv"
-	"strings"
 
+	"github.com/nullset2/aoc/aoc"
 	"gonum.org/v1/gonum/stat/combin"
 )
 
@@ -31,16 +30,7 @@ func main() {
 30
 42`
 
-	strings := strings.Split(input, "\n")
-	fmt.Println(strings)
-	containers := make([]int, 0)
-	for _, s := range strings {
-		converted, err := strconv.Atoi(s)
-		if err != nil {
-			panic(err)
-		}
-		containers = append(containers, converted)
-	}
+	containers := aoc.MustInts(input)
 
 	n := len(containers)
 	combinations := make([][]int, 0)

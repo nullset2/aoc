@@ -2,9 +2,9 @@ package main
 
 import (
 	"fmt"
-	"strconv"
 	"strings"
 
+	"github.com/nullset2/aoc/aoc"
 	"gonum.org/v1/gonum/stat/combin"
 )
 
@@ -32,17 +32,10 @@ func main() {
 42`
 
 	min := 20
-	strings := strings.Split(input, "\n")
-	fmt.Println(strings)
-	containers := make([]int, 0)
+	lines := strings.Split(input, "\n")
+	fmt.Println(lines)
+	containers := aoc.MustInts(input)
 	filtered := make([][]int, 0)
-	for _, s := range strings {
-		converted, err := strconv.Atoi(s)
-		if err != nil {
-			panic(err)
-		}
-		containers = append(containers, converted)
-	}
 
 	n := len(containers)
 	combinations := make([][]int, 0)
@@ -63,8 +56,7 @@ func main() {
 		}
 	}
 
-
-	for _, c := range combinations{
+	for _, c := range combinations {
 		if len(c) == min {
 			filtered = append(filtered, c)
 		}
@@ -76,10 +68,9 @@ func main() {
 			sum += containers[i]
 		}
 		if sum == 150 {
-			res ++
+			res++
 		}
 	}
-
 
 	fmt.Println(res)
 }

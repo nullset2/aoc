@@ -1,38 +1,17 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	WORD := "XMAS"
 	count := 0
 
-	file, _ := os.Open("input4.txt")
-	scanner := bufio.NewScanner(file)
-	scanner.Scan()
-	s := scanner.Text()
-	N := len(s)
-	mat := make([][]rune, N)
-	for row := range mat {
-		mat[row] = make([]rune, N)
-	}
-	file.Close()
-
-	file, _ = os.Open("input4.txt")
-	defer file.Close()
-	scanner = bufio.NewScanner(file)
-
-	i := 0
-	for scanner.Scan() {
-		s = scanner.Text()
-		for j, c := range s {
-			mat[i][j] = rune(c)
-		}
-		i++
-	}
+	mat := aoc.MustReadGrid("input4.txt")
+	N := mat.Width()
 
 	for i := 0; i < N; i++ {
 		for j := 0; j < N; j++ {

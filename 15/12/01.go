@@ -3,8 +3,8 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 var G = 0.0
@@ -26,13 +26,8 @@ func traverseJSON(data interface{}, indent string) {
 }
 
 func main() {
-	jsonFile, err := os.Open("input.txt")
-	if err != nil {
-		fmt.Println(err)
-	}
-	defer jsonFile.Close()
 	var dat map[string]interface{}
-	bytes, _ := ioutil.ReadAll(jsonFile)
+	bytes := aoc.MustReadFile("input.txt")
 	if err := json.Unmarshal(bytes, &dat); err != nil {
 		panic(err)
 	}

@@ -1,26 +1,18 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
-	input, _ := os.Open("input.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
 	circuit := make(map[string]uint16)
 
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("input.txt") {
 
 		parts := strings.Split(s, " -> ")
 		operands, assign := parts[0], parts[1]
@@ -35,12 +27,12 @@ func main() {
 			circuit[assign] = res
 		} else if strings.Contains(operands, "LSHIFT") {
 			ops := strings.Split(operands, " LSHIFT ")
-			n, _ := strconv.Atoi(ops[1])
+			n := aoc.MustAtoi(ops[1])
 			res := circuit[ops[0]] << n
 			circuit[assign] = res
 		} else if strings.Contains(operands, "RSHIFT") {
 			ops := strings.Split(operands, " RSHIFT ")
-			n, _ := strconv.Atoi(ops[1])
+			n := aoc.MustAtoi(ops[1])
 			res := circuit[ops[0]] >> n
 			circuit[assign] = res
 		} else if strings.Contains(operands, "NOT") {

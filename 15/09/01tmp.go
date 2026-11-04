@@ -1,12 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
-	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 type Entry struct {
@@ -16,22 +15,11 @@ type Entry struct {
 
 func main() {
 	graph := make(map[string][]Entry)
-	input, _ := os.Open("input.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
 	// Parse input file
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("input.txt") {
 		parts := strings.Split(s, " = ")
-		dist, err := strconv.Atoi(parts[1])
-		if err != nil {
-			panic(err)
-		}
+		dist := aoc.MustAtoi(parts[1])
 		points := strings.Split(parts[0], " to ")
 		from, to := points[0], points[1]
 

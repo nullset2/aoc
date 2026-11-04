@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func aux(i int, size int, accumulator string, set []string) []string {
@@ -29,12 +29,8 @@ func generateOperators(size int) []string {
 func main() {
 	passes := make(map[int]int)
 	accum := 0
-	file, _ := os.Open("input7.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input7.txt") {
 		numbers := strings.Split(s, ": ")
 		result, _ := strconv.Atoi(numbers[0])
 		tmp := strings.Split(numbers[1], " ")

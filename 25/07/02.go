@@ -1,21 +1,14 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	grid := make([][]int, 0)
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 		row := make([]int, 0)
 		for _, c := range s {
 			if c == '.' {

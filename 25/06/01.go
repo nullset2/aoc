@@ -1,24 +1,17 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"regexp"
 	"strconv"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	operands := make([][]int, 0)
 	operations := make([]string, 0)
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 
 		parts := regexp.MustCompile("[\\s]+").Split(s, -1)
 		ints := make([]int, 0)

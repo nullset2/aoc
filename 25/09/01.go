@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 
 	"github.com/gonum/stat/combin"
 )
@@ -24,17 +24,8 @@ func abs(x int) int {
 
 func main() {
 	points := make([]Point, 0)
-	file, err := os.Open("input.txt")
-	if err != nil {
-		panic(err)
-	}
-	scanner := bufio.NewScanner(file)
 
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 
 		parts := strings.Split(s, ",")
 		x, err := strconv.Atoi(parts[0])

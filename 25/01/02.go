@@ -1,31 +1,20 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	zeroes := 0
 	dial := 50
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	for _, s := range aoc.MustReadLines("input.txt") {
 		direction := s[0]
-		size, err := strconv.Atoi(s[1:])
-		if err != nil {
-			panic(err)
-		}
+		size := aoc.MustAtoi(s[1:])
 		if direction == 'L' {
-			for i := 0; i < size; i++{
+			for i := 0; i < size; i++ {
 				dial -= 1
 				if dial < 0 {
 					dial = 99

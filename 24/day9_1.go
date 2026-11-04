@@ -1,17 +1,13 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
-	file, _ := os.Open("input9.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	scanner.Scan()
-	s := scanner.Text()
+	s := aoc.MustReadLines("input9.txt")[0]
 
 	var data []int
 	id := 0

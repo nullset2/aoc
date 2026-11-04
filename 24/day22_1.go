@@ -1,21 +1,17 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"strconv"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
-	file, _ := os.Open("input22.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 	var output []int
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input22.txt") {
 		n, _ := strconv.Atoi(s)
 		for i := 0; i < 2000; i++ {
 			s1 := ((n * 64) ^ n) % 16777216

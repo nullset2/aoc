@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strings"
 	"time"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func contains(s [][]int, t []int) bool {
@@ -30,9 +30,6 @@ func printGrid(grid [][]string) {
 func main() {
 	N := 100
 	commands := []string{}
-	file, _ := os.Open("input15_2.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 
 	grid := make([][]string, N)
 	for i, _ := range grid {
@@ -40,12 +37,8 @@ func main() {
 	}
 
 	x, y := 0, 0
-	i := 0
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
+	blocks := aoc.MustReadBlocks("input15_2.txt")
+	for i, s := range blocks[0] {
 		chars := strings.Split(s, "")
 
 		for j, c := range chars {
@@ -55,11 +48,9 @@ func main() {
 			}
 		}
 		grid[i] = chars
-		i++
 	}
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range blocks[1] {
 		commands = append(commands, strings.Split(s, "")...)
 	}
 

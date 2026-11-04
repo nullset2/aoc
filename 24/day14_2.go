@@ -7,6 +7,8 @@ import (
 	"image/color"
 	"image/png"
 	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 type Robot struct {
@@ -68,11 +70,6 @@ func printGrid(grid [][][]Robot) {
 func main() {
 	N, M := 101, 103
 
-	file, _ := os.Open("input14.txt")
-	defer file.Close()
-
-	scanner := bufio.NewScanner(file)
-
 	grid := make([][][]Robot, N)
 	for i, _ := range grid {
 		grid[i] = make([][]Robot, M)
@@ -81,8 +78,7 @@ func main() {
 		}
 	}
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input14.txt") {
 		x, y, vx, vy := 0, 0, 0, 0
 		fmt.Sscanf(s, "p=%v,%v v=%v,%v", &x, &y, &vx, &vy)
 

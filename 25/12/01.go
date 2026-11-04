@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
@@ -13,31 +13,27 @@ func main() {
 	var presents []int
 	var areas []string
 	var reqs [][]int
-	file, err := os.Open("input.txt")
-	if err != nil {
-		panic(err)
-	}
-	scanner := bufio.NewScanner(file)
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	lines := aoc.MustReadLines("input.txt")
+	for i := 0; i < len(lines); {
+		s := lines[i]
+
 		//Section 1
 		if strings.Contains(s, "#") {
 			count := 0
-			for {
-				s = scanner.Text()
-				if len(s) == 0 {
-					break
-				}
-				for _, c := range s {
+			for i < len(lines) && lines[i] != "" {
+				for _, c := range lines[i] {
 					if c == '#' {
 						count++
 					}
 				}
-				scanner.Scan()
+				i++
 			}
 			presents = append(presents, count)
-		} else if strings.Contains(s, "x") {
+			continue
+		}
+
+		if strings.Contains(s, "x") {
 			//section 2
 			parts := strings.Split(s, ": ")
 			var arr []int
@@ -52,6 +48,7 @@ func main() {
 			areas = append(areas, parts[0])
 			reqs = append(reqs, arr)
 		}
+		i++
 	}
 
 	//check if available #s required can fit within the space

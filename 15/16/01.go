@@ -1,11 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func mapIsContained(p, q map[string]int) bool {
@@ -18,31 +17,17 @@ func mapIsContained(p, q map[string]int) bool {
 }
 
 func main() {
-	input, _ := os.Open("input.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
 	aunts := make(map[int]map[string]int, 0)
 
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("input.txt") {
 		parts := strings.SplitN(s, ": ", 2)
-		n, err := strconv.Atoi(strings.TrimPrefix(parts[0], "Sue "))
-		if err != nil {
-			panic(err)
-		}
+		n := aoc.MustAtoi(strings.TrimPrefix(parts[0], "Sue "))
 		fields := strings.Split(parts[1], ", ")
 		for _, f := range fields {
 			parsed := strings.Split(f, ": ")
 			x := parsed[0]
-			y, err := strconv.Atoi(parsed[1])
-			if err != nil {
-				panic(err)
-			}
+			y := aoc.MustAtoi(parsed[1])
 			if _, ok := aunts[n]; !ok {
 				aunts[n] = make(map[string]int, 0)
 			}

@@ -1,11 +1,9 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
-	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func isSafe(levels []int) bool {
@@ -26,7 +24,7 @@ func isSafe(levels []int) bool {
 }
 
 func isSafeWithDampener(levels []int) bool {
-	if isSafe(levels){
+	if isSafe(levels) {
 		return true
 	}
 	for i := 0; i < len(levels); i++ {
@@ -41,21 +39,8 @@ func isSafeWithDampener(levels []int) bool {
 
 func main() {
 	safe := 0
-	input, _ := os.Open("input2.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
-	for {
-		var levels []int
-		line, _, err := reader.ReadLine()
-		s := string(line)
-		if len(s) == 0 || err != nil {
-			break
-		}
-		parts := strings.Split(s, " ")
-		for _, n := range parts {
-			x, _ := strconv.Atoi(n)
-			levels = append(levels, x)
-		}
+	for _, s := range aoc.MustReadLines("input2.txt") {
+		levels := aoc.MustInts(s)
 
 		if isSafeWithDampener(levels) {
 			safe++

@@ -1,10 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func abs(x int) int {
@@ -21,14 +21,6 @@ func contains(s [][]int, t []int) bool {
 		}
 	}
 	return false
-}
-
-func getSize(s string) int {
-	file, _ := os.Open(s)
-	scanner := bufio.NewScanner(file)
-	scanner.Scan()
-	file.Close()
-	return len(scanner.Text())
 }
 
 func getScore(route [][]int) int {
@@ -49,25 +41,12 @@ func getScore(route [][]int) int {
 }
 
 func main() {
-	N := getSize("input16.txt")
-	file, _ := os.Open("input16.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
+	lines := aoc.MustReadLines("input16.txt")
+	N := len(lines)
 
 	grid := make([][]string, N)
-	for i, _ := range grid {
-		grid[i] = make([]string, N)
-	}
-
-	i := 0
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
-		chars := strings.Split(s, "")
-		grid[i] = chars
-		i++
+	for i, s := range lines {
+		grid[i] = strings.Split(s, "")
 	}
 
 	// N E S W => 0 1 2 3

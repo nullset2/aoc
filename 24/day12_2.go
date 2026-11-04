@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"slices"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func bfs(data *[][]string, visited *[][]bool, k, v int) (int, int) {
@@ -110,13 +110,9 @@ func bfs(data *[][]string, visited *[][]bool, k, v int) (int, int) {
 }
 
 func main() {
-	file, _ := os.Open("input12.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 	data := [][]string{}
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input12.txt") {
 		row := strings.Split(s, "")
 		data = append(data, row)
 	}

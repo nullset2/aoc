@@ -1,31 +1,21 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	res := 0
-	grid := make([][]rune, 0)
-	file, _ := os.Open("input.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		s := scanner.Text()
-		if len(s) == 0 {
-			break
-		}
-		grid = append(grid, []rune(s))
-	}
+	grid := aoc.MustReadGrid("input.txt")
 
 	for _, r := range grid {
 		fmt.Println(string(r))
 	}
 
-	n := len(grid)
-	m := len(grid[0])
+	n := grid.Height()
+	m := grid.Width()
 
 	visited := make([][]bool, n)
 	for i := range visited {

@@ -1,26 +1,18 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"maps"
-	"os"
 	"slices"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
-	input, _ := os.Open("aoc_15_3.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 	x1, y1 := 0, 0
 	x2, y2 := 0, 0
 	grid := make(map[string]int, 0)
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("aoc_15_3.txt") {
 
 		curr := fmt.Sprintf("%d,%d", x1, y1)
 		grid[curr]++

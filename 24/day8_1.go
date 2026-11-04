@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func combinations(pairs [][]int) [][][]int {
@@ -25,13 +25,9 @@ func main() {
 	N := 0
 	list := make(map[string]int)
 	points := make(map[string][][]int)
-	file, _ := os.Open("input8.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 
 	y := 0
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input8.txt") {
 		N = len(s)
 		for x, c := range s {
 			_, ok := points[string(c)]

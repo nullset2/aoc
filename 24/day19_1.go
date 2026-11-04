@@ -1,10 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 type TrieNode struct {
@@ -21,11 +21,8 @@ func NewTrieNode() *TrieNode {
 
 func main() {
 	trie := NewTrieNode()
-	file, _ := os.Open("input19.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	scanner.Scan()
-	words := strings.Split(scanner.Text(), ", ")
+	lines := aoc.MustReadLines("input19.txt")
+	words := strings.Split(lines[0], ", ")
 
 	for _, word := range words {
 		current := trie
@@ -39,11 +36,8 @@ func main() {
 		current.isEnd = true
 	}
 
-	scanner.Scan()
-
 	count := 0
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range lines[2:] {
 		if canFormPattern(s, trie) {
 			count++
 		}

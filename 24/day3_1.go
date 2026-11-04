@@ -1,26 +1,18 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"regexp"
 	"strconv"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
-	input, _ := os.Open("input3.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
 	accum := 0
 	r := regexp.MustCompile(`mul\((?P<n1>\d+),(?P<n2>\d+)\)`)
-	for {
-		line, _, err := reader.ReadLine()
-		if len(line) == 0 || err != nil {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("input3.txt") {
 		m := r.FindAllStringSubmatch(s, -1)
 		for _, cur := range m {
 			p, _ := strconv.Atoi(cur[1])

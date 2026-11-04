@@ -1,9 +1,9 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 var TOTAL_TIME int = 2503
@@ -33,18 +33,7 @@ func main() {
 	durations := make(map[string]int)
 	rest := make(map[string]int)
 
-	input, _ := os.Open("input.txt")
-	defer input.Close()
-
-	reader := bufio.NewReader(input)
-
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-
-		s := string(line)
+	for _, s := range aoc.MustReadLines("input.txt") {
 		var name string
 		var speed, duration, restTime int
 		fmt.Sscanf(s, "%s can fly %d km/s for %d seconds, but then must rest for %d seconds.", &name, &speed, &duration, &restTime)

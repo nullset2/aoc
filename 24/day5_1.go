@@ -1,64 +1,32 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
-	"strings"
+	"slices"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func contains(matrix [][]int, target []int) bool {
 	for _, row := range matrix {
-		if equalSlices(row, target) {
+		if slices.Equal(row, target) {
 			return true
 		}
 	}
 	return false
 }
 
-func equalSlices(a, b []int) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i, v := range a {
-		if v != b[i] {
-			return false
-		}
-	}
-	return true
-}
-
 func main() {
 	rules := make([][]int, 0)
 	orders := make([][]int, 0)
-	file, _ := os.Open("input5.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
+	blocks := aoc.MustReadBlocks("input5.txt")
 
-	for scanner.Scan() {
-		line := scanner.Text()
-		if len(line) == 0 {
-			break
-		}
-		parts := strings.Split(line, "|")
-		rule := make([]int, 0)
-		for _, p := range parts {
-			tmp, _ := strconv.Atoi(p)
-			rule = append(rule, tmp)
-		}
-		rules = append(rules, rule)
+	for _, line := range blocks[0] {
+		rules = append(rules, aoc.MustSplitInts(line, "|"))
 	}
 
-	for scanner.Scan() {
-		line := scanner.Text()
-		parts := strings.Split(line, ",")
-		order := make([]int, 0)
-		for _, p := range parts {
-			tmp, _ := strconv.Atoi(p)
-			order = append(order, tmp)
-		}
-		orders = append(orders, order)
+	for _, line := range blocks[1] {
+		orders = append(orders, aoc.MustSplitInts(line, ","))
 	}
 
 	accum := 0

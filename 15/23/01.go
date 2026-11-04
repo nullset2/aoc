@@ -1,11 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
@@ -13,17 +12,9 @@ func main() {
 		'a': 0,
 		'b': 0,
 	}
-	input, _ := os.Open("input.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
 
 	inst := make([]string, 0)
-	for {
-		line, _, _ := reader.ReadLine()
-		if len(line) == 0 {
-			break
-		}
-		s := string(line)
+	for _, s := range aoc.MustReadLines("input.txt") {
 		inst = append(inst, s)
 	}
 
@@ -41,28 +32,16 @@ func main() {
 		} else if p == "inc" {
 			reg[r]++
 		} else if p == "jmp" {
-			offset, err := strconv.Atoi(parts[1])
-			if err != nil {
-				panic(err)
-			}
-			i += offset
+			i += aoc.MustAtoi(parts[1])
 			continue
 		} else if p == "jie" && reg[r]%2 == 0 {
 			off := strings.Split(parts[1], ", ")
-			offset, err := strconv.Atoi(off[1])
-			if err != nil {
-				panic(err)
-			}
-			i += offset
+			i += aoc.MustAtoi(off[1])
 			continue
 		} else if p == "jio" && reg[r] == 1 {
 			fmt.Println(parts[1])
 			off := strings.Split(parts[1], ", ")
-			offset, err := strconv.Atoi(off[1])
-			if err != nil {
-				panic(err)
-			}
-			i += offset
+			i += aoc.MustAtoi(off[1])
 			continue
 		}
 		if reg[r] < 0 {

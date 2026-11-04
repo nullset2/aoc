@@ -1,21 +1,17 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
-	file, _ := os.Open("input11.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 	stones := make(map[int]int)
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input11.txt") {
 		tmp := strings.Split(s, " ")
 		for _, c := range tmp {
 			parsed, _ := strconv.Atoi(c)

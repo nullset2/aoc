@@ -1,30 +1,15 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
-	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
 	safe := 0
-	input, _ := os.Open("input2.txt")
-	defer input.Close()
-	reader := bufio.NewReader(input)
-	for {
-		var levels []int
-		line, _, err := reader.ReadLine()
-		s := string(line)
-		if len(s) == 0 || err != nil {
-			break
-		}
-		parts := strings.Split(s, " ")
-		for _, n := range parts {
-			x, _ := strconv.Atoi(n)
-			levels = append(levels, x)
-		}
+	for _, s := range aoc.MustReadLines("input2.txt") {
+		levels := aoc.MustInts(s)
 
 		increasing := false
 		sf := false

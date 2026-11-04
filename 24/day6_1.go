@@ -1,21 +1,13 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"os/exec"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
-func getSize(s string) int {
-	file, _ := os.Open(s)
-	scanner := bufio.NewScanner(file)
-	scanner.Scan()
-	file.Close()
-	return len(scanner.Text())
-}
-
-func printMatrix(mat [][]rune) {
+func printMatrix(mat aoc.Grid) {
 	exec.Command("clear").Run()
 	for _, row := range mat {
 		for _, char := range row {
@@ -27,31 +19,12 @@ func printMatrix(mat [][]rune) {
 }
 
 func main() {
-	N := getSize("input6.txt")
+	mat := aoc.MustReadGrid("input6.txt")
+	N := mat.Height()
 
-	file, _ := os.Open("input6.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	mat := make([][]rune, N)
-	for i := range mat {
-		mat[i] = make([]rune, N)
-	}
-
-	starty := 0
-	startx := 0
-
-	i := 0
-	for scanner.Scan() && i < N {
-		s := scanner.Text()
-		for j, c := range s {
-			mat[i][j] = c
-			if c == '^' {
-				starty = i
-				startx = j
-			}
-		}
-		i++
-	}
+	start, _ := mat.Find('^')
+	startx := start.X
+	starty := start.Y
 
 	direction := 0
 

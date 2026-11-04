@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func main() {
@@ -24,22 +24,11 @@ func main() {
 		return C
 	}
 
-	file, _ := os.Open("input17.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
-	scanner.Scan()
-	s := scanner.Text()
-	fmt.Sscanf(s, "Register A: %d", &A)
-	scanner.Scan()
-	s = scanner.Text()
-	fmt.Sscanf(s, "Register B: %d", &B)
-	scanner.Scan()
-	s = scanner.Text()
-	fmt.Sscanf(s, "Register C: %d", &C)
-	scanner.Scan()
-	scanner.Scan()
-	s = scanner.Text()
-	fmt.Sscanf(s, "Program: %s", &program)
+	lines := aoc.MustReadLines("input17.txt")
+	fmt.Sscanf(lines[0], "Register A: %d", &A)
+	fmt.Sscanf(lines[1], "Register B: %d", &B)
+	fmt.Sscanf(lines[2], "Register C: %d", &C)
+	fmt.Sscanf(lines[4], "Program: %s", &program)
 
 	parts := strings.Split(program, ",")
 	c := make([]int, len(parts))

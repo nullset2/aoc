@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"strconv"
 	"strings"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func contains(s [][]int, t []int) bool {
@@ -30,15 +30,11 @@ func contains(s [][]int, t []int) bool {
 }
 
 func main() {
-	file, _ := os.Open("input22.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
 	dict := make(map[string]int, 0)
 
-	for scanner.Scan() {
+	for _, s := range aoc.MustReadLines("input22.txt") {
 		var output []int
 		var sequences [][]int
-		s := scanner.Text()
 		n, _ := strconv.Atoi(s)
 		for i := 0; i < 2000; i++ {
 			output = append(output, n)

@@ -1,9 +1,9 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func contains(matrix [][]int, target []int) bool {
@@ -72,15 +72,10 @@ func dfs(data [][]int, i, j int) int {
 }
 
 func main() {
-	file, _ := os.Open("input10.txt")
-	defer file.Close()
-
-	scanner := bufio.NewScanner(file)
 
 	var data [][]int
 
-	for scanner.Scan() {
-		s := scanner.Text()
+	for _, s := range aoc.MustReadLines("input10.txt") {
 		var row []int
 
 		for _, c := range s {

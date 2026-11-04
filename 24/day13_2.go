@@ -1,10 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"math/big"
-	"os"
+
+	"github.com/nullset2/aoc/aoc"
 )
 
 func solveSystemOfEquations(a, b, c, d, e, f *big.Float) (*big.Float, *big.Float, error) {
@@ -24,19 +24,14 @@ func solveSystemOfEquations(a, b, c, d, e, f *big.Float) (*big.Float, *big.Float
 }
 
 func main() {
-	file, _ := os.Open("input13.txt")
-	defer file.Close()
-	scanner := bufio.NewScanner(file)
+	blocks := aoc.MustReadBlocks("input13.txt")
 	tokens := int64(0)
 
-	for scanner.Scan() {
+	for _, block := range blocks {
 		var a, b, c, d, e, f float64
-		fmt.Sscanf(scanner.Text(), "Button A: X+%v, Y+%v", &a, &c)
-		scanner.Scan()
-		fmt.Sscanf(scanner.Text(), "Button B: X+%v, Y+%v", &b, &d)
-		scanner.Scan()
-		fmt.Sscanf(scanner.Text(), "Prize: X=%v, Y=%v", &e, &f)
-		scanner.Scan()
+		fmt.Sscanf(block[0], "Button A: X+%v, Y+%v", &a, &c)
+		fmt.Sscanf(block[1], "Button B: X+%v, Y+%v", &b, &d)
+		fmt.Sscanf(block[2], "Prize: X=%v, Y=%v", &e, &f)
 
 		e = e + 10000000000000
 		f = f + 10000000000000
