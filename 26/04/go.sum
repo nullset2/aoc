@@ -1,0 +1,4 @@
+github.com/nullset2/aoc v0.0.0-20261204003826-be78185014ae h1:CfqLtV4SFDiTzRrwVx6FfLZz5bgwaV224Lgu36PkXpg=
+github.com/nullset2/aoc v0.0.0-20261204003826-be78185014ae/go.mod h1:WOEbpQ2P1StEPRsWMnKPJ1KXbrg+wioO3nf0e7ghWCM=
+gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
