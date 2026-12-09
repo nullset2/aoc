@@ -4,24 +4,17 @@ import (
 	"fmt"
 	"strings"
 
+	z3 "github.com/Z3Prover/z3/src/api/go"
 	"github.com/nullset2/aoc/aoc"
 )
 
-type Instr struct {
-	content string
-	applied bool
-}
-
 func main() {
+	ctx := z3.NewContext()
+	solver := ctx.NewSolver()
 	file := aoc.MustReadLines("input.txt")
 
-	var fromInstructions []Instr
-	var betweenInstructions []Instr
-
-	points := make(map[string]aoc.Point)
-
 	for _, line := range file {
-		if strings.Contains(line, " at ") {
+		if strings.Contains(line, "is at") {
 			var loc string
 			var x, y int
 			_, err := fmt.Sscanf(line, "%s is at %d,%d", &loc, &x, &y)
@@ -29,69 +22,74 @@ func main() {
 				panic(err)
 			}
 
-			points[loc] = aoc.Point{X: x, Y: y}
-		} else if strings.Contains(line, " from ") {
-			fromInstructions = append(fromInstructions, Instr{content: line})
-		} else if strings.Contains(line, " between ") {
-			betweenInstructions = append(betweenInstructions, Instr{content: line})
-		}
-	}
+			solver.Assert(ctx.MkEq(
+				ctx.MkRealConst(loc+"_X"), ctx.MkReal(x, 1)))
 
-	for {
-		changed := false
-		for i, _ := range fromInstructions {
-			if fromInstructions[i].applied {
-				continue
-			}
+			solver.Assert(ctx.MkEq(
+				ctx.MkRealConst(loc+"_Y"), ctx.MkReal(y, 1)))
 
+		} else if strings.Contains(line, "from") {
 			var loc string
 			var dx, dy int
 			var loc2 string
-			_, err := fmt.Sscanf(fromInstructions[i].content, "%s is %d,%d from %s", &loc, &dx, &dy, &loc2)
+			_, err := fmt.Sscanf(line, "%s is %d,%d from %s", &loc, &dx, &dy, &loc2)
 			if err != nil {
 				panic(err)
 			}
 
-			if secondPoint, ok := points[loc2]; ok {
-				x := secondPoint.X + dx
-				y := secondPoint.Y + dy
+			solver.Assert(
+				ctx.MkEq(
+					ctx.MkRealConst(loc+"_X"),
+					ctx.MkAdd(
+						ctx.MkRealConst(loc2+"_X"),
+						ctx.MkReal(dx, 1))))
 
-				fmt.Println(loc, x, y)
-				points[loc] = aoc.Point{X: x, Y: y}
-				fromInstructions[i].applied = true
-				changed = true
-			}
-		}
-
-		for i, _ := range betweenInstructions {
-			if betweenInstructions[i].applied {
-				continue
-			}
+			solver.Assert(
+				ctx.MkEq(
+					ctx.MkRealConst(loc+"_Y"),
+					ctx.MkAdd(ctx.MkRealConst(loc2+"_Y"),
+						ctx.MkReal(dy, 1))))
+		} else if strings.Contains(line, "between") {
 			var loc string
-			var loc2, loc3 string
-			_, err := fmt.Sscanf(betweenInstructions[i].content, "%s is between %s and %s", &loc, &loc2, &loc3)
+			var a, b string
+			_, err := fmt.Sscanf(line, "%s is between %s and %s", &loc, &a, &b)
 			if err != nil {
 				panic(err)
 			}
 
-			firstPoint, ok := points[loc2]
-			secondPoint, ok2 := points[loc3]
+			solver.Assert(ctx.MkEq(
+				ctx.MkRealConst(loc+"_X"),
+				ctx.MkDiv(
+					ctx.MkAdd(
+						ctx.MkRealConst(a+"_X"),
+						ctx.MkRealConst(b+"_X")),
+					ctx.MkReal(2, 1))))
 
-			if ok && ok2 {
-				x := (firstPoint.X + secondPoint.X) / 2
-				y := (firstPoint.Y + secondPoint.Y) / 2
-
-				points[loc] = aoc.Point{X: x, Y: y}
-				betweenInstructions[i].applied = true
-				changed = true
-			}
-		}
-
-		if _, ok := points["X"]; ok || !changed {
-			break
+			solver.Assert(ctx.MkEq(
+				ctx.MkRealConst(loc+"_Y"),
+				ctx.MkDiv(
+					ctx.MkAdd(
+						ctx.MkRealConst(a+"_Y"),
+						ctx.MkRealConst(b+"_Y")),
+					ctx.MkReal(2, 1))))
 		}
 	}
 
-	fmt.Println(points["SHOVEL"])
-	fmt.Println(points["X"])
+	if solver.Check() == z3.Satisfiable {
+		model := solver.Model()
+		if v, ok := model.Eval(ctx.MkRealConst("SHOVEL_X"), true); ok {
+			fmt.Println("SHOVEL_X =", v.String())
+		}
+		if v, ok := model.Eval(ctx.MkRealConst("SHOVEL_Y"), true); ok {
+			fmt.Println("SHOVEL_Y =", v.String())
+		}
+		if v, ok := model.Eval(ctx.MkRealConst("X_X"), true); ok {
+			fmt.Println("X_X =", v.String())
+		}
+		if v, ok := model.Eval(ctx.MkRealConst("X_Y"), true); ok {
+			fmt.Println("X_Y =", v.String())
+		}
+	} else {
+		fmt.Println("not sat")
+	}
 }

@@ -1,0 +1,4 @@
+github.com/Z3Prover/z3/src/api/go v0.0.0-20260218225751-ddb49568d352 h1:C2rr5nAD+9wiktEryZrpX7OxDyLu4l/gIv7DNHuJkRY=
+github.com/Z3Prover/z3/src/api/go v0.0.0-20260218225751-ddb49568d352/go.mod h1:4uqsFzLnAPPSuF7CqYgRd7/UeSBfz8tCtTSocv4uzkU=
+github.com/nullset2/aoc v0.0.0-20261208044459-aade98612f2a h1:DldNd/D5pxqFUTrKhtSXKEWp2GtYs3IRxF5IEANorjA=
+github.com/nullset2/aoc v0.0.0-20261208044459-aade98612f2a/go.mod h1:WOEbpQ2P1StEPRsWMnKPJ1KXbrg+wioO3nf0e7ghWCM=
