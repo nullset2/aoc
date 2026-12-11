@@ -9,6 +9,13 @@ type Point struct {
 	Y int
 }
 
+var (
+	NORTH = Point{X: 0, Y: -1}
+	EAST  = Point{X: 1, Y: 0}
+	SOUTH = Point{X: 0, Y: 1}
+	WEST  = Point{X: -1, Y: 0}
+)
+
 // Add returns the point offset by other.
 func (p Point) Add(other Point) Point {
 	return Point{X: p.X + other.X, Y: p.Y + other.Y}
@@ -21,10 +28,10 @@ func (p Point) Sub(other Point) Point {
 
 // Directions4 contains the four orthogonal neighbours in N, E, S, W order.
 var Directions4 = []Point{
-	{X: 0, Y: -1},
-	{X: 1, Y: 0},
-	{X: 0, Y: 1},
-	{X: -1, Y: 0},
+	NORTH,
+	EAST,
+	SOUTH,
+	WEST,
 }
 
 // Directions8 contains the eight surrounding neighbours, starting north and
