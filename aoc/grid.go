@@ -1,12 +1,16 @@
 package aoc
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 // Point is a coordinate in a two-dimensional grid. X grows to the right and
 // Y grows downwards.
 type Point struct {
-	X int
-	Y int
+	X     int
+	Y     int
+	Steps int
 }
 
 var (
@@ -101,6 +105,12 @@ func (g Grid) Width() int {
 // Height returns the number of rows in the grid.
 func (g Grid) Height() int {
 	return len(g)
+}
+
+func (g Grid) PrintGrid() {
+	for _, line := range g {
+		fmt.Println(string(line))
+	}
 }
 
 // InBounds reports whether (x, y) is inside the grid.
